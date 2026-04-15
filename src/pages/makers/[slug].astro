@@ -1,0 +1,137 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FilmCard from '../../components/FilmCard.astro';
+
+export async function getStaticPaths() {
+  const makers = await getCollection('makers');
+  return makers.map(m => ({ params: { slug: m.id } }));
+}
+
+const { slug } = Astro.params;
+const maker = await getEntry('makers', slug);
+if (!maker) return Astro.redirect('/makers');
+
+const { Content } = await render(maker);
+
+// Films by this maker
+const allFilms = await getCollection('films', f => f.data.status === 'published');
+const makerFilms = allFilms.filter(f =>
+  f.data.makers.some(ref => ref.id === slug)
+);
+---
+
+<BaseLayout title={`${maker.data.name} — Dailies`} description={maker.data.bio}>
+  <main class="maker-page">
+
+    <header class="maker-header">
+      <div class="avatar">
+        {maker.data.avatar
+          ? <img src={maker.data.avatar} alt={maker.data.name} />
+          : <div class="avatar-initials">{maker.data.name.split(' ').map((w: string) => w[0]).join('')}</div>
+        }
+      </div>
+      <div class="maker-info">
+        <h1>{maker.data.name}</h1>
+        {maker.data.location && <div class="location">{maker.data.location}</div>}
+        <p class="bio">{maker.data.bio}</p>
+        {maker.data.links.length > 0 && (
+          <div class="links">
+            {maker.data.links.map(link => (
+              <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} →</a>
+            ))}
+          </div>
+        )}
+      </div>
+    </header>
+
+    {makerFilms.length > 0 && (
+      <section class="maker-films">
+        <h2>Films</h2>
+        <div class="film-grid">
+          {makerFilms.map(film => <FilmCard film={film} size="large" />)}
+        </div>
+      </section>
+    )}
+
+    <div class="maker-content">
+      <Content />
+    </div>
+
+  </main>
+</BaseLayout>
+
+<style>
+  .maker-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 48px 96px;
+  }
+  .maker-header {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+    margin-bottom: 64px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 2px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .avatar-initials {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 36px;
+    color: var(--ink-3);
+  }
+  .maker-info { flex: 1; }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 42px;
+    margin: 0 0 8px;
+  }
+  .location {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 20px;
+  }
+  .bio { color: var(--ink-2); line-height: 1.65; margin: 0 0 20px; max-width: 640px; }
+  .links { display: flex; flex-wrap: wrap; gap: 16px; }
+  .links a { font-size: 13px; color: var(--accent); border-color: transparent; }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 28px;
+    margin: 0 0 28px;
+  }
+  .film-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .maker-content {
+    margin-top: 64px;
+    color: var(--ink-2);
+    line-height: 1.65;
+    max-width: 720px;
+  }
+  .maker-content :global(p) { margin: 0 0 16px; }
+  @media (max-width: 640px) {
+    .maker-page { padding: 36px 24px 64px; }
+    .maker-header { flex-direction: column; gap: 24px; }
+  }
+</style>

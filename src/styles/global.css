@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* ── Tailwind v4 theme tokens ──────────────────────────── */
+@theme {
+  --color-bg:          #0b0b0d;
+  --color-bg-2:        #14141a;
+  --color-bg-3:        #1c1c24;
+  --color-line:        #26262f;
+  --color-ink:         #f4f1ea;
+  --color-ink-2:       #b6b1a4;
+  --color-ink-3:       #6e6a5f;
+  --color-accent:      #d4a24a;
+  --color-good:        #7fb685;
+  --color-warn:        #c97064;
+
+  --font-serif:  'Iowan Old Style', 'Apple Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans:   'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:   'JetBrains Mono', 'SF Mono', Menlo, monospace;
+}
+
+/* ── CSS custom properties for direct use in components ── */
+:root {
+  --bg:          #0b0b0d;
+  --bg-2:        #14141a;
+  --bg-3:        #1c1c24;
+  --line:        #26262f;
+  --ink:         #f4f1ea;
+  --ink-2:       #b6b1a4;
+  --ink-3:       #6e6a5f;
+  --accent:      #d4a24a;
+  --accent-soft: #d4a24a22;
+  --good:        #7fb685;
+  --warn:        #c97064;
+  --serif: 'Iowan Old Style', 'Apple Garamond', Georgia, 'Times New Roman', serif;
+  --sans:  'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --mono:  'JetBrains Mono', 'SF Mono', Menlo, monospace;
+}
+
+/* ── Base reset & typography ──────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink-3);
+  transition: border-color 0.15s;
+}
+a:hover { border-color: var(--accent); }
+
+img { display: block; max-width: 100%; }

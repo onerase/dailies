@@ -1,0 +1,69 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FilmCard from '../../components/FilmCard.astro';
+
+export async function getStaticPaths() {
+  const cols = await getCollection('collections');
+  return cols.map(c => ({ params: { slug: c.id } }));
+}
+
+const { slug } = Astro.params;
+const col = await getEntry('collections', slug);
+if (!col) return Astro.redirect('/');
+
+// Fetch films in editorial order
+const allFilms = await getCollection('films', f => f.data.status === 'published');
+const colFilms = col.data.filmSlugs
+  .map(s => allFilms.find(f => f.id === s))
+  .filter(Boolean) as Awaited<ReturnType<typeof getCollection<'films'>>>;
+---
+
+<BaseLayout title={`${col.data.title} — Dailies`} description={col.data.blurb}>
+  <main class="page-container">
+    <header class="col-header">
+      <div class="eyebrow">Collection</div>
+      <h1>{col.data.title}</h1>
+      <p class="blurb">{col.data.blurb}</p>
+    </header>
+
+    <div class="film-grid">
+      {colFilms.map(film => <FilmCard film={film} size="large" />)}
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 48px 96px;
+  }
+  .col-header {
+    margin-bottom: 56px;
+    max-width: 720px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 56px);
+    margin: 0 0 20px;
+  }
+  .blurb { color: var(--ink-2); font-size: 18px; line-height: 1.6; margin: 0; }
+  .film-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 28px;
+  }
+  @media (max-width: 640px) {
+    .page-container { padding: 36px 24px 64px; }
+    .film-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+  }
+</style>

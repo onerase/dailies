@@ -1,0 +1,180 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const events = await getCollection('events');
+events.sort((a, b) => a.data.startDate.getTime() - b.data.startDate.getTime());
+
+const upcoming = events.filter(e => e.data.status !== 'past');
+const past = events.filter(e => e.data.status === 'past');
+
+function formatDate(d: Date): string {
+  return d.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+const typeIcons: Record<string, string> = {
+  'festival':            '🎬',
+  'submission deadline': '📅',
+  'screening':           '🎞️',
+  'premiere':            '✦',
+  'awards ceremony':     '★',
+  'ama':                 '💬',
+  'online showcase':     '🖥️',
+};
+---
+
+<BaseLayout title="Calendar — Dailies" description="Every AI cinema event worth knowing about — festivals, deadlines, screenings, premieres.">
+  <main class="page-container">
+    <header class="page-header">
+      <h1>Calendar</h1>
+      <p class="page-blurb">
+        Festivals, submission deadlines, premieres, and AMAs — in one place.
+      </p>
+      <a href="/calendar.ics" class="ical-btn">Subscribe to calendar →</a>
+    </header>
+
+    <section class="events-list">
+      {upcoming.length === 0 && (
+        <div class="empty">No upcoming events. Check back soon.</div>
+      )}
+      {upcoming.map(ev => (
+        <article class:list={['event-card', ev.data.status]}>
+          <div class="event-date">{formatDate(ev.data.startDate)}</div>
+          <div class="event-body">
+            <div class="event-type">
+              <span>{typeIcons[ev.data.type] ?? '•'}</span>
+              <span class="type-label">{ev.data.type}</span>
+              <span class="location">{ev.data.location}</span>
+            </div>
+            <h2><a href={ev.data.url} target="_blank" rel="noopener noreferrer">{ev.data.title}</a></h2>
+            <p class="blurb">{ev.data.blurb}</p>
+            <a href={ev.data.url} class="event-link" target="_blank" rel="noopener noreferrer">More info →</a>
+          </div>
+          {ev.data.status === 'live' && <div class="live-tag">Live now</div>}
+        </article>
+      ))}
+    </section>
+
+    {past.length > 0 && (
+      <details class="past-events">
+        <summary>Past events ({past.length})</summary>
+        <div class="events-list past-list">
+          {past.map(ev => (
+            <article class="event-card past">
+              <div class="event-date">{formatDate(ev.data.startDate)}</div>
+              <div class="event-body">
+                <div class="event-type">
+                  <span class="type-label">{ev.data.type}</span>
+                  <span class="location">{ev.data.location}</span>
+                </div>
+                <h2><a href={ev.data.url} target="_blank" rel="noopener noreferrer">{ev.data.title}</a></h2>
+                <p class="blurb">{ev.data.blurb}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </details>
+    )}
+  </main>
+</BaseLayout>
+
+<style>
+  .page-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 48px 96px;
+  }
+  .page-header { margin-bottom: 56px; }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 56px);
+    margin: 0 0 12px;
+  }
+  .page-blurb { color: var(--ink-2); font-size: 18px; margin: 0 0 20px; }
+  .ical-btn {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 8px 16px;
+    border-radius: 2px;
+    transition: background 0.15s;
+  }
+  .ical-btn:hover { background: var(--accent-soft); }
+
+  .events-list { display: flex; flex-direction: column; gap: 2px; }
+  .event-card {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 32px;
+    padding: 28px;
+    background: var(--bg-2);
+    position: relative;
+  }
+  .event-card.live { border-left: 3px solid var(--good); }
+  .event-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    padding-top: 4px;
+    letter-spacing: 0.04em;
+  }
+  .event-type {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .type-label { color: var(--accent); }
+  .location { color: var(--ink-3); }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 22px;
+    margin: 0 0 10px;
+  }
+  h2 a { border: none; }
+  h2 a:hover { color: var(--accent); border: none; }
+  .blurb { color: var(--ink-2); font-size: 14px; margin: 0 0 12px; line-height: 1.55; }
+  .event-link { font-size: 12px; color: var(--accent); border: none; }
+  .live-tag {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--good);
+    background: rgba(127,182,133,0.12);
+    padding: 3px 8px;
+    border-radius: 1px;
+  }
+  .past-events {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  summary {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    cursor: pointer;
+    margin-bottom: 24px;
+  }
+  summary:hover { color: var(--ink-2); }
+  .past-list { margin-top: 24px; }
+  .event-card.past { opacity: 0.7; }
+  .empty { color: var(--ink-3); font-style: italic; padding: 48px 0; text-align: center; }
+  @media (max-width: 640px) {
+    .page-container { padding: 36px 24px 64px; }
+    .event-card { grid-template-columns: 1fr; gap: 8px; }
+    .event-date { font-size: 11px; }
+  }
+</style>

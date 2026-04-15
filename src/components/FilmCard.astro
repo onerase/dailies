@@ -1,0 +1,150 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  film: CollectionEntry<'films'>;
+  size?: 'normal' | 'large';
+}
+
+const { film, size = 'normal' } = Astro.props;
+const { title, year, form, aiClassification, logline, poster, staffPick, awards } = film.data;
+const slug = film.id;
+
+function formatRuntime(s: number): string {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return `${m}:${sec.toString().padStart(2, '0')}`;
+}
+---
+
+<a href={`/films/${slug}`} class:list={['film-card', { large: size === 'large' }]}>
+  <div class="poster-wrap">
+    {poster
+      ? <img src={poster} alt={`${title} poster`} loading="lazy" />
+      : <div class="poster-placeholder"></div>
+    }
+    {staffPick && <span class="staff-pick-ribbon">Staff Pick</span>}
+  </div>
+  <div class="card-body">
+    <div class="card-eyebrow">{form} &middot; {year}</div>
+    <h3 class="card-title">{title}</h3>
+    {size === 'large' && <p class="card-logline">{logline}</p>}
+    <div class="card-meta">
+      <span class="ai-tag">{aiClassification}</span>
+      {awards.length > 0 && (
+        <span class="award-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>
+          </svg>
+          Award winner
+        </span>
+      )}
+    </div>
+  </div>
+</a>
+
+<style>
+  .film-card {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.15s, transform 0.15s;
+    min-width: 200px;
+  }
+  .film-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .film-card.large { min-width: 280px; }
+
+  .poster-wrap {
+    position: relative;
+    aspect-ratio: 2/3;
+    overflow: hidden;
+    background: var(--bg-3);
+  }
+  .poster-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .film-card:hover .poster-wrap img { transform: scale(1.03); }
+
+  .poster-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--bg-3) 0%, var(--bg-2) 100%);
+  }
+
+  .staff-pick-ribbon {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 9px;
+    font-family: var(--sans);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 1px;
+  }
+
+  .card-body { padding: 16px; flex: 1; }
+  .card-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--ink);
+    margin: 0 0 8px;
+    line-height: 1.2;
+  }
+  .card-logline {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin: 0 0 12px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .ai-tag {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+    border-radius: 1px;
+  }
+  .award-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .award-tag svg { width: 11px; height: 11px; color: var(--accent); }
+</style>

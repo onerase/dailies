@@ -1,0 +1,64 @@
+---
+const navLinks = [
+  { href: '/films', label: 'Films' },
+  { href: '/makers', label: 'Makers' },
+  { href: '/collections', label: 'Collections' },
+  { href: '/newsletter', label: 'Newsletter' },
+  { href: '/about', label: 'About' },
+];
+const pathname = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <a href="/" class="wordmark">Dailies<span class="dot">.</span></a>
+  <nav>
+    {navLinks.map(link => (
+      <a
+        href={link.href}
+        class:list={['nav-link', { active: pathname.startsWith(link.href) }]}
+      >
+        {link.label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--serif);
+  }
+  .wordmark {
+    font-size: 22px;
+    letter-spacing: 0.02em;
+    border: none;
+    font-family: var(--serif);
+  }
+  .wordmark .dot {
+    color: var(--accent);
+    margin-left: 1px;
+  }
+  .wordmark:hover { border: none; }
+
+  nav { display: flex; align-items: center; }
+  .nav-link {
+    margin-left: 28px;
+    font-family: var(--sans);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-2);
+    border: none;
+  }
+  .nav-link:hover,
+  .nav-link.active { color: var(--accent); border: none; }
+
+  @media (max-width: 640px) {
+    .site-header { padding: 18px 24px; }
+    nav .nav-link:nth-child(n+4) { display: none; }
+  }
+</style>

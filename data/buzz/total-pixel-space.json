@@ -1,0 +1,13 @@
+{
+  "filmSlug": "total-pixel-space",
+  "updatedAt": "2026-04-13T14:00:00Z",
+  "trend": "rising",
+  "platforms": [
+    { "platform": "YouTube",     "metricLabel": "3.2M views",  "fillPct": 92, "url": "https://youtube.com/watch?v=totalpixelspace" },
+    { "platform": "Reddit",      "metricLabel": "14.6k ↑",     "fillPct": 88, "url": "https://reddit.com/r/aivideo" },
+    { "platform": "X / Twitter", "metricLabel": "38k likes",   "fillPct": 71, "url": "https://twitter.com" },
+    { "platform": "Vimeo",       "metricLabel": "Staff pick",  "fillPct": 64, "url": "https://vimeo.com/totalpixelspace" },
+    { "platform": "Letterboxd",  "metricLabel": "412 logs",    "fillPct": 22, "url": "https://letterboxd.com" }
+  ],
+  "sparkline7d": [62, 65, 71, 78, 81, 86, 92]
+}

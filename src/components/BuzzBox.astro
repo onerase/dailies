@@ -1,0 +1,105 @@
+---
+interface Platform {
+  platform: string;
+  metricLabel: string;
+  fillPct: number;
+  url: string;
+}
+
+interface Props {
+  platforms: Platform[];
+  trend: string;
+  updatedAt: string;
+}
+
+const { platforms, trend, updatedAt } = Astro.props;
+
+function timeAgo(dateStr: string): string {
+  const diff = Date.now() - new Date(dateStr).getTime();
+  const hours = Math.floor(diff / 3_600_000);
+  if (hours < 1) return 'just now';
+  if (hours < 24) return `${hours} hour${hours === 1 ? '' : 's'} ago`;
+  const days = Math.floor(hours / 24);
+  return `${days} day${days === 1 ? '' : 's'} ago`;
+}
+
+const trendColor = trend === 'rising' ? 'var(--good)' : trend === 'falling' ? 'var(--warn)' : 'var(--ink-2)';
+const trendArrow = trend === 'rising' ? '↑' : trend === 'falling' ? '↓' : '→';
+---
+
+<div class="panel buzz-panel">
+  <h3>Buzz Box</h3>
+  {platforms.map(p => (
+    <a href={p.url} class="buzz-row" target="_blank" rel="noopener noreferrer">
+      <div class="buzz-platform">{p.platform}</div>
+      <div class="buzz-bar">
+        <div class="buzz-fill" style={`width: ${p.fillPct}%`}></div>
+      </div>
+      <div class="buzz-value">{p.metricLabel}</div>
+    </a>
+  ))}
+  <div class="buzz-foot">
+    Updated {timeAgo(updatedAt)} &middot; 7-day trend: <strong style={`color:${trendColor}`}>{trendArrow} {trend}</strong>
+  </div>
+</div>
+
+<style>
+  .panel {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    padding: 24px;
+    border-radius: 4px;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 18px;
+    font-weight: 500;
+  }
+  .buzz-row {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    border: none;
+    text-decoration: none;
+  }
+  .buzz-row:last-of-type { margin-bottom: 0; }
+  .buzz-row:hover .buzz-fill { background: var(--ink-2); }
+  .buzz-platform {
+    font-size: 12px;
+    color: var(--ink-2);
+    letter-spacing: 0.04em;
+  }
+  .buzz-bar {
+    height: 8px;
+    background: var(--bg-3);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .buzz-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+    transition: background 0.15s;
+  }
+  .buzz-value {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink);
+    min-width: 64px;
+    text-align: right;
+  }
+  .buzz-foot {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+  }
+</style>

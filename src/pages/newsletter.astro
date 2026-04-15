@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Newsletter — Dailies"
+  description="Weekly: we watch ~30 films, write up the 3 best, send. The editorial voice of Dailies."
+>
+  <main class="page-container">
+    <header class="page-header">
+      <div class="eyebrow">Weekly dispatch</div>
+      <h1>The Dailies Letter</h1>
+      <p class="lede">
+        We watch everything. You get the three films worth your time, and a short note on what makes them matter.
+        No algorithm. No engagement optimization. Just someone watching a lot of AI cinema so you don't have to.
+      </p>
+    </header>
+
+    <div class="signup-section">
+      <h2>Subscribe</h2>
+      <p>New issue every Sunday. Free, forever.</p>
+      <!-- Buttondown embed form -->
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/dailies"
+        method="post"
+        target="popupwindow"
+        onsubmit="window.open('https://buttondown.com/dailies', 'popupwindow')"
+        class="signup-form"
+      >
+        <input type="email" name="email" placeholder="your@email.com" required />
+        <button type="submit">Subscribe →</button>
+      </form>
+      <p class="fine-print">No spam. Unsubscribe anytime.</p>
+    </div>
+
+    <section class="archive-section">
+      <h2>What the letter covers</h2>
+      <div class="features">
+        <div class="feature">
+          <h3>The Pick of the Week</h3>
+          <p>One film that earned extended attention. Not just a recommendation — a reason to care.</p>
+        </div>
+        <div class="feature">
+          <h3>Two More Worth Watching</h3>
+          <p>Shorter takes on films that cleared the bar but didn't need the full treatment.</p>
+        </div>
+        <div class="feature">
+          <h3>From the Calendar</h3>
+          <p>Deadlines, premieres, and AMAs coming up in the next two weeks. Things you'd miss otherwise.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .page-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 48px 96px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 56px);
+    margin: 0 0 20px;
+  }
+  .lede {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 56px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 28px;
+    margin: 0 0 12px;
+  }
+  .signup-section { margin-bottom: 64px; }
+  .signup-section > p { color: var(--ink-2); margin: 0 0 24px; }
+  .signup-form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+  }
+  .signup-form input {
+    flex: 1;
+    padding: 14px 16px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-right: none;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    outline: none;
+    border-radius: 2px 0 0 2px;
+  }
+  .signup-form input:focus { border-color: var(--accent); }
+  .signup-form button {
+    padding: 14px 24px;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    border-radius: 0 2px 2px 0;
+    transition: opacity 0.15s;
+  }
+  .signup-form button:hover { opacity: 0.88; }
+  .fine-print { font-size: 12px; color: var(--ink-3); margin-top: 12px; }
+
+  .features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 24px;
+  }
+  h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 20px;
+    margin: 0 0 8px;
+  }
+  .feature p { color: var(--ink-2); margin: 0; line-height: 1.6; }
+
+  @media (max-width: 640px) {
+    .page-container { padding: 36px 24px 64px; }
+    .signup-form { flex-direction: column; }
+    .signup-form input { border-right: 1px solid var(--line); border-bottom: none; border-radius: 2px 2px 0 0; }
+    .signup-form button { border-radius: 0 0 2px 2px; }
+  }
+</style>

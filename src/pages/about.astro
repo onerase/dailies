@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About — Dailies"
+  description="Dailies is a curated index of films made with AI. Criterion meets Letterboxd, for a medium that deserves better than hype."
+>
+  <main class="page-container">
+    <header>
+      <div class="eyebrow">About Dailies</div>
+      <h1>The day's best in cinema made with AI</h1>
+    </header>
+
+    <div class="content">
+      <section>
+        <h2>What this is</h2>
+        <p>
+          Dailies is a curated index of serious AI filmmaking — an attempt to give the best work in a new medium
+          a permanent, well-designed home. We cover films <em>made with</em> AI tools, not films <em>about</em> AI.
+        </p>
+        <p>
+          Curation is the product. The bar is craft, not virality: intentional structure, meaningful runtime,
+          credited maker, original work, and some demonstration of effort — process, iteration, taste.
+        </p>
+      </section>
+
+      <section>
+        <h2>What gets in</h2>
+        <p>We cover short films, features, series, music videos, animation, documentary, and experimental work in four categories:</p>
+        <ul>
+          <li><strong>Fully generative</strong> — end-to-end gen video (Veo, Kling, Runway, Sora, etc.)</li>
+          <li><strong>Hybrid</strong> — live action + AI VFX, or AI environments + real performers</li>
+          <li><strong>AI-assisted</strong> — traditional production using AI for script, voice, dubbing, or upscaling</li>
+          <li><strong>AI performance</strong> — deepfakes, voice clones, digital humans</li>
+        </ul>
+        <p>We do not host video. We link to where the work actually lives.</p>
+      </section>
+
+      <section>
+        <h2>The Buzz Box</h2>
+        <p>
+          Each film page shows engagement on each platform as a horizontal bar — not a single aggregate score,
+          because a single number tells you less than the shape. A film can be a Reddit darling that hasn't
+          crossed over, or broadly resonating everywhere at once. Both things are interesting; only one of them
+          shows up in an aggregate.
+        </p>
+        <p>
+          The bars are normalized within each platform against a "what does great look like for this kind of
+          film on this platform" baseline. Don't read them across platforms — read each bar on its own.
+        </p>
+      </section>
+
+      <section id="methodology">
+        <h2>Quote attribution methodology</h2>
+        <p>
+          For each film, we analyze comments and reviews across Reddit, YouTube, X/Twitter, Vimeo, Letterboxd,
+          and Substack. An LLM clusters reactions by sentiment and theme, then extracts the most articulate
+          exemplars from each cluster — positive, mixed, and critical — keeping them balanced.
+        </p>
+        <p>
+          Every quote is attributed to the original poster with a link back to the source. If you'd like a
+          quote removed, <a href="mailto:corrections@dailies.film">contact us</a> and we'll act within 48 hours.
+        </p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>
+          Corrections, suggestions, and submissions: <a href="mailto:hello@dailies.film">hello@dailies.film</a>
+        </p>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .page-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 48px 96px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 48px);
+    margin: 0 0 48px;
+    line-height: 1.1;
+  }
+  .content section { margin-bottom: 48px; }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 28px;
+    margin: 0 0 16px;
+  }
+  p { color: var(--ink-2); line-height: 1.7; margin: 0 0 16px; }
+  p:last-child { margin-bottom: 0; }
+  ul { color: var(--ink-2); line-height: 1.7; padding-left: 24px; margin: 0 0 16px; }
+  li { margin-bottom: 8px; }
+  strong { color: var(--ink); font-weight: 500; }
+  em { font-style: italic; }
+  a { color: var(--accent); }
+  @media (max-width: 640px) {
+    .page-container { padding: 36px 24px 64px; }
+  }
+</style>

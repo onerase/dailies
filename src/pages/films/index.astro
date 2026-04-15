@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FilmCard from '../../components/FilmCard.astro';
+
+const allFilms = await getCollection('films', f => f.data.status === 'published');
+allFilms.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+---
+
+<BaseLayout title="Films — Dailies" description="The complete archive of AI cinema curated by Dailies.">
+  <main class="page-container">
+    <header class="page-header">
+      <h1>Films</h1>
+      <p class="page-blurb">
+        Every film in the Dailies catalog — curated for craft, not virality.
+        <span class="count">{allFilms.length} film{allFilms.length === 1 ? '' : 's'}</span>
+      </p>
+    </header>
+
+    <div class="film-grid">
+      {allFilms.map(film => <FilmCard film={film} size="large" />)}
+    </div>
+
+    {allFilms.length === 0 && (
+      <div class="empty">No published films yet. Check back soon.</div>
+    )}
+  </main>
+</BaseLayout>
+
+<style>
+  .page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 48px 96px;
+  }
+  .page-header { margin-bottom: 48px; }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 56px);
+    margin: 0 0 16px;
+  }
+  .page-blurb {
+    color: var(--ink-2);
+    font-size: 18px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .count {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+  .film-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 28px;
+  }
+  .empty {
+    color: var(--ink-3);
+    font-style: italic;
+    text-align: center;
+    padding: 80px 0;
+  }
+  @media (max-width: 640px) {
+    .page-container { padding: 36px 24px 64px; }
+    .film-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+  }
+</style>

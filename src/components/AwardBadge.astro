@@ -1,0 +1,47 @@
+---
+interface Props {
+  award: string;
+  festivalName: string;
+  festivalUrl: string;
+  year: number;
+  variant?: 'primary' | 'secondary';
+}
+
+const { award, festivalName, festivalUrl, year, variant = 'primary' } = Astro.props;
+const label = `${festivalName} ${year} — ${award}`;
+---
+
+<a href={festivalUrl} class:list={['badge', { secondary: variant === 'secondary' }]} target="_blank" rel="noopener">
+  {variant === 'primary' && (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>
+    </svg>
+  )}
+  {label}
+</a>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 2px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    transition: background 0.15s;
+  }
+  .badge:hover { background: rgba(212,162,74,0.15); border-color: var(--accent); }
+  .badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .badge.secondary {
+    border-color: var(--line);
+    background: transparent;
+    color: var(--ink-2);
+  }
+  .badge.secondary:hover { border-color: var(--ink-3); background: var(--bg-2); }
+</style>

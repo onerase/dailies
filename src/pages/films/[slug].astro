@@ -1,0 +1,65 @@
+---
+import { getCollection, getEntry, getEntries, render } from 'astro:content';
+import { marked } from 'marked';
+import FilmLayout from '../../layouts/FilmLayout.astro';
+
+export async function getStaticPaths() {
+  const films = await getCollection('films', f => f.data.status === 'published');
+  return films.map(film => ({ params: { slug: film.id } }));
+}
+
+const { slug } = Astro.params;
+const film = await getEntry('films', slug);
+if (!film) return Astro.redirect('/films');
+
+// Resolve makers
+const makerEntries = await getEntries(film.data.makers);
+const makerNames = makerEntries.map(m => m.data.name);
+
+// Resolve awards (festivals)
+const resolvedAwards = await Promise.all(
+  film.data.awards.map(async (award) => {
+    const festival = await getEntry('festivals', award.festival.id);
+    return {
+      award: award.award,
+      year: award.year,
+      festivalName: festival?.data.shortName ?? 'Festival',
+      festivalUrl: festival?.data.url ?? '#',
+    };
+  })
+);
+
+// Load buzz data via glob
+const buzzFiles = import.meta.glob('/data/buzz/*.json', { eager: true }) as Record<string, any>;
+const buzz = buzzFiles[`/data/buzz/${slug}.json`] ?? null;
+
+// Load quotes data via glob
+const quoteFiles = import.meta.glob('/data/quotes/*.json', { eager: true }) as Record<string, any>;
+const quotesData = quoteFiles[`/data/quotes/${slug}.json`] ?? null;
+
+// Split body on process marker and render each half
+const body = film.body ?? '';
+const processMarker = /\n## How it was made\n/i;
+const splitIdx = body.search(processMarker);
+
+let synopsisHtml = '';
+let processHtml = '';
+
+if (splitIdx === -1) {
+  synopsisHtml = await marked.parse(body);
+} else {
+  synopsisHtml = await marked.parse(body.slice(0, splitIdx).trim());
+  const processBody = body.slice(splitIdx).replace(/\n## How it was made\n/i, '').trim();
+  processHtml = await marked.parse(processBody);
+}
+---
+
+<FilmLayout
+  film={film}
+  makerNames={makerNames}
+  resolvedAwards={resolvedAwards}
+  buzz={buzz}
+  quotesData={quotesData}
+  synopsisHtml={synopsisHtml}
+  processHtml={processHtml}
+/>

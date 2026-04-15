@@ -1,0 +1,67 @@
+---
+interface Props {
+  text: string;
+  author: string;
+  platform: string;
+  sourceUrl: string;
+  sentiment: 'positive' | 'mixed' | 'critical';
+  sentimentLabel: string;
+}
+
+const { text, author, platform, sourceUrl, sentiment, sentimentLabel } = Astro.props;
+---
+
+<div class:list={['quote', sentiment]}>
+  <blockquote>&ldquo;{text}&rdquo;</blockquote>
+  <div class="attribution">
+    <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{author} &middot; {platform}</a>
+    <span class="sentiment-tag">{sentimentLabel}</span>
+  </div>
+</div>
+
+<style>
+  .quote {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--ink-3);
+    padding: 22px 22px 18px;
+    border-radius: 2px;
+  }
+  .quote.positive { border-left-color: var(--good); }
+  .quote.critical  { border-left-color: var(--warn); }
+  .quote.mixed     { border-left-color: var(--accent); }
+
+  blockquote {
+    margin: 0 0 16px;
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .attribution {
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .attribution a {
+    color: var(--ink-2);
+    border: none;
+  }
+  .attribution a:hover { color: var(--accent); }
+
+  .sentiment-tag {
+    text-transform: uppercase;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    padding: 2px 6px;
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+  .quote.positive .sentiment-tag { background: rgba(127,182,133,0.12); color: var(--good); }
+  .quote.critical  .sentiment-tag { background: rgba(201,112,100,0.12); color: var(--warn); }
+  .quote.mixed     .sentiment-tag { background: var(--accent-soft); color: var(--accent); }
+</style>

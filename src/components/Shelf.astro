@@ -1,0 +1,63 @@
+---
+import FilmCard from './FilmCard.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  title: string;
+  films: CollectionEntry<'films'>[];
+  viewAllHref?: string;
+  cardSize?: 'normal' | 'large';
+}
+
+const { title, films, viewAllHref, cardSize = 'normal' } = Astro.props;
+---
+
+<section class="shelf">
+  <div class="shelf-header">
+    <h2 class="shelf-title">{title}</h2>
+    {viewAllHref && <a href={viewAllHref} class="view-all">View all →</a>}
+  </div>
+  <div class="shelf-track">
+    {films.map(film => (
+      <FilmCard film={film} size={cardSize} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .shelf { margin-bottom: 64px; }
+  .shelf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .shelf-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 24px;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .view-all {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    border: none;
+  }
+  .view-all:hover { color: var(--accent); border: none; }
+  .shelf-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .shelf-track::-webkit-scrollbar { height: 4px; }
+  .shelf-track::-webkit-scrollbar-track { background: transparent; }
+  .shelf-track::-webkit-scrollbar-thumb { background: var(--line); border-radius: 2px; }
+</style>

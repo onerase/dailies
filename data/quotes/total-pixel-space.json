@@ -1,0 +1,62 @@
+{
+  "filmSlug": "total-pixel-space",
+  "updatedAt": "2026-04-13T14:00:00Z",
+  "totalCommentsAnalyzed": 1847,
+  "platformsAnalyzed": ["reddit", "youtube", "x", "vimeo", "letterboxd", "substack"],
+  "quotes": [
+    {
+      "text": "I've watched this four times now and I keep finding new images I swear weren't in it the previous viewing. That might be the point. The first AI film I'd unironically call cinema.",
+      "author": "u/late_capitalism_fan",
+      "platform": "r/aivideo",
+      "sourceUrl": "https://reddit.com/r/aivideo",
+      "sentiment": "positive",
+      "sentimentLabel": "enthusiast",
+      "extractedAt": "2026-04-13T14:00:00Z"
+    },
+    {
+      "text": "The argument is stronger than the images. Some shots are stunning, others betray the tooling — but the conceptual move of using AI to visualize a space only AI could visualize is doing real philosophical work. I haven't been able to stop thinking about it for a week.",
+      "author": "@maya_writes",
+      "platform": "X / Twitter",
+      "sourceUrl": "https://twitter.com",
+      "sentiment": "mixed",
+      "sentimentLabel": "considered",
+      "extractedAt": "2026-04-13T14:00:00Z"
+    },
+    {
+      "text": "Closest thing AI cinema has to a manifesto. The Borges of generative video. Whatever Adler makes next, I'm watching.",
+      "author": "JFong",
+      "platform": "Vimeo",
+      "sourceUrl": "https://vimeo.com/totalpixelspace",
+      "sentiment": "positive",
+      "sentimentLabel": "enthusiast",
+      "extractedAt": "2026-04-13T14:00:00Z"
+    },
+    {
+      "text": "The narration is doing 90% of the lifting. Strip the voiceover and you're left with a slideshow that doesn't quite cohere. I want to love this and I almost do — but the visual grammar isn't there yet, and the film is partly about admitting that.",
+      "author": "Ben Kessler",
+      "platform": "Substack",
+      "sourceUrl": "https://substack.com",
+      "sentiment": "critical",
+      "sentimentLabel": "skeptical",
+      "extractedAt": "2026-04-13T14:00:00Z"
+    },
+    {
+      "text": "Every AI film bro is going to cite this for the next two years and most of them won't have understood it. Worth seeing anyway. Maybe especially because of that.",
+      "author": "u/quietfilmlover",
+      "platform": "r/TrueFilm",
+      "sourceUrl": "https://reddit.com/r/TrueFilm",
+      "sentiment": "mixed",
+      "sentimentLabel": "considered",
+      "extractedAt": "2026-04-13T14:00:00Z"
+    },
+    {
+      "text": "The conceit is interesting. The execution is fine. The standing ovation it's getting feels less about the film and more about the medium needing a flagship. Both things can be true.",
+      "author": "Anon",
+      "platform": "YouTube",
+      "sourceUrl": "https://youtube.com/watch?v=totalpixelspace",
+      "sentiment": "critical",
+      "sentimentLabel": "skeptical",
+      "extractedAt": "2026-04-13T14:00:00Z"
+    }
+  ]
+}

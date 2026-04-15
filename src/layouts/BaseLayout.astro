@@ -1,0 +1,61 @@
+---
+import { SEO } from 'astro-seo';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description = 'Dailies — the day\'s best in cinema made with AI. A curated home for serious AI filmmaking.',
+  ogImage = '/og-default.jpg',
+  noIndex = false,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="generator" content={Astro.generator} />
+  <SEO
+    title={title}
+    description={description}
+    canonical={canonicalURL.toString()}
+    noindex={noIndex}
+    openGraph={{
+      basic: {
+        title,
+        type: 'website',
+        image: ogImage,
+      },
+      optional: {
+        description,
+        siteName: 'Dailies',
+      },
+    }}
+    twitter={{
+      card: 'summary_large_image',
+      title,
+      description,
+      image: ogImage,
+    }}
+  />
+</head>
+<body>
+  <SiteHeader />
+  <slot />
+  <SiteFooter />
+</body>
+</html>
